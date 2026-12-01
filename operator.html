@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E-Mobility Hub Operations</title>
+  <meta name="description" content="E-Mobility Hub operations console: network, charging schedule, incidents, redistribution and What-if simulation.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23163a63'/%3E%3Cpath d='M18 5 9 18h6l-2 9 10-14h-6z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="topbar">
+    <a class="logo" href="#/" data-act="home" aria-label="E-Mobility Hub home">
+      <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.5 2 5 14h5.5L9 22l9.5-13H13z" fill="currentColor"/></svg></span>
+      <span>E-Mobility Hub</span><span class="portal-tag">Operations</span>
+    </a>
+    <div class="topbar-right">
+      <span class="clock" title="Operational clock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="clock">08:14:32</span></span>
+      <span class="avatar" id="avatar" aria-hidden="true">TK</span>
+    </div>
+  </header>
+
+  <div class="shell">
+    <nav class="sidenav" id="nav" aria-label="Main"></nav>
+    <main class="content" id="content" tabindex="-1"></main>
+  </div>
+
+  <button type="button" class="states-fab" data-act="drawer-open" aria-controls="drawer" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+    Screen states <span class="count" id="states-count">0</span>
+  </button>
+  <aside class="drawer" id="drawer" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-head">
+      <div><h2 id="drawer-title">Screen states</h2><p id="drawer-sub"></p></div>
+      <button type="button" class="icon-btn" data-act="drawer-close" aria-label="Close panel"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="drawer-body" id="states"></div>
+  </aside>
+
+  <div id="modal-root"></div>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+  <script>window.APP_ROLE = 'operator';</script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
