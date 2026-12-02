@@ -1,5 +1,6 @@
 # Report source (contains student IDs), kept out of the public repo
 main.pdf
+report.pdf
 
 # Local tooling
 .claude/

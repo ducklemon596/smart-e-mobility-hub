@@ -1,25 +1,24 @@
 # Smart E-Mobility Hub
 
-Static front-end demo for the Software Engineering (CO3001) assignment, Group 4, HCMUT.
-It shows the screens specified in the report's wireframes (WF-A00 to WF-D03) with an in-browser fixture, so no backend is needed.
+Static demo for the Software Engineering (CO3001) assignment, Group 4, HCMUT. It uses HTML, CSS and JavaScript with demo data in the browser.
 
-## Pages
+Live demo: https://ducklemon596.github.io/smart-e-mobility-hub/
 
-| Page | File | Screens |
+| Portal | Page | Screens |
 |---|---|---|
-| Student | `index.html` | Search & Reserve, My Reservation, Active Trip / Return, Parking, Charging |
-| Operator | `operator.html` | Network Dashboard, Charging Schedule, Incidents, Redistribution, What-if Simulation, Simulation Data Tool |
+| Student | `index.html` | Search, reservations, pick-up and return, parking bookings, charging requests and session details |
+| Operator | `operator.html` | Network dashboard, charging schedule, parking bookings, incidents, redistribution, What-if and Simulation Data Tool |
 
-Each screen has a **Screen states** panel (bottom right) that shows or triggers the alternative (A), exception (E) and business-rule (BR) flows from the specification.
-
-## Run
-
-Open `index.html` or `operator.html` directly in a browser, or serve the folder:
+Open either HTML file or serve the folder with:
 
 ```bash
-python -m http.server 5178
+python3 -m http.server 5178
 ```
 
-Then visit `http://localhost:5178/` (Student) or `http://localhost:5178/operator.html` (Operator).
+Use the role link in the header to switch portals in the **same tab** and keep the demo state. Use **Simulation Data Tool → Reset** to reload the fixture. Role switching represents a demo session; both portals run entirely in the browser.
 
-All data are illustrative and kept in memory. Reloading the page resets the demo.
+- **Parking:** reserve a slot, then use **Demo clock** to reach its booking window. To try relocation, report a blockage and allow relocation as Student, then switch to Operator and open **Parking Bookings**.
+- **Charging:** submit a request, then find its allocation in **Charging Schedule** as Operator. Advance to the scheduled start and use **Record connection** to simulate arrival and connection. Advance to the end to see the outcome. Charging completion keeps the slot occupied until a verified departure.
+- **Redistribution:** confirm departure on an unstarted order, then confirm arrival on its protected slot. The dashboard reflects the vehicle and capacity changes.
+- **What-if:** save a scenario, run it, and evaluate an available recommendation. The demo uses a fixed seed and a simplified workload documented on the setup screen.
+- **Screen states:** use the drawer to preview the wireframe messages and trigger supported example states.
